@@ -1,0 +1,278 @@
+{
+  "name": "project",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 8,
+              "triggerAtMinute": 1
+            },
+            {}
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -656,
+        -128
+      ],
+      "id": "d570b9b7-47ed-4f56-bdf3-5a6cf17d1109",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "url": "https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -496,
+        0
+      ],
+      "id": "ec748f56-5449-4f07-ab2a-3de3c26e6600",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "url": "https://api.coingecko.com/api/v3/simple/price?ids=ethereum&vs_currencies=usd",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -352,
+        -240
+      ],
+      "id": "d69727e5-03b8-4373-8943-cb8cb43a2c19",
+      "name": "HTTP Request1"
+    },
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyHour"
+            }
+          ]
+        },
+        "feedUrl": "https://cointelegraph.com/rss"
+      },
+      "type": "n8n-nodes-base.rssFeedReadTrigger",
+      "typeVersion": 1,
+      "position": [
+        -112,
+        32
+      ],
+      "id": "eb0f6265-7b48-4620-8d2d-ca5f138b3837",
+      "name": "RSS Feed Trigger"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Get BTC and ETH prices\nconst btc = $node[\"HTTP Request\"].json.bitcoin.usd;\nconst eth = $node[\"HTTP Request1\"].json.ethereum.usd;\n\nreturn [\n  {\n    json: {\n      btc_price: btc,\n      eth_price: eth\n    }\n  }\n];\n\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        0,
+        -256
+      ],
+      "id": "087d3122-e390-4c69-a5cd-2b7c39474b1f",
+      "name": "Code1"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://discord.com/api/v10/channels/1298184073721679929/messages",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bot MTQwNzQzODYyODA5NDc0MjUyOA.GuiJOO.d_MGvZsnNToPLUHMuNkNqXMpDnuJMnw0Rl9Hyc"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"content\": \"📊 Prices Update:\\nBTC: ${{$json.btc_price}}\\nETH: ${{$json.eth_price}}\"\n}\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        160,
+        -144
+      ],
+      "id": "8bc08c96-e069-4659-8edb-08be1e6b0f8e",
+      "name": "HTTP Request2"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Limit to the latest 3 items\nreturn items.slice(0, 3).map(item => {\n  return {\n    json: {\n      content: `📰 **${item.json.title}**\\n🔗 ${item.json.link}`\n    }\n  };\n});"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        112,
+        160
+      ],
+      "id": "2fa70c1b-caab-4798-8560-078efdbdf226",
+      "name": "Code"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://discord.com/api/v9/channels/1298184073721679929/messages",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bot MTQwNzQzODYyODA5NDc0MjUyOA.GuiJOO.d_MGvZsnNToPLUHMuNkNqXMpDnuJMnw0Rl9Hyc"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "content",
+              "value": "={{$json[\"content\"]}}"
+            }
+          ]
+        },
+        "options": {
+          "batching": {
+            "batch": {
+              "batchSize": 1
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        352,
+        -16
+      ],
+      "id": "e61171c6-b32f-45d1-b9d4-92fdd744c780",
+      "name": "HTTP Request3"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://quickchart.io/chart/create",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"chart\": {\n    \"type\": \"candlestick\",\n    \"data\": {\n      \"datasets\": [\n        {\n          \"label\": \"BTC/USDT\",\n          \"data\": [\n            {\"t\": \"2025-08-20T10:00:00Z\", \"o\": 29450, \"h\": 29550, \"l\": 29300, \"c\": 29480},\n            {\"t\": \"2025-08-20T11:00:00Z\", \"o\": 29480, \"h\": 29600, \"l\": 29400, \"c\": 29550},\n            {\"t\": \"2025-08-20T12:00:00Z\", \"o\": 29550, \"h\": 29700, \"l\": 29480, \"c\": 29650}\n          ]\n        }\n      ]\n    },\n    \"options\": {\n      \"title\": {\n        \"display\": true,\n        \"text\": \"BTC Live Candlestick\"\n      }\n    }\n  }\n}\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -176,
+        -160
+      ],
+      "id": "4d41ddd6-5ac5-4f4d-8f61-96a406a452fb",
+      "name": "HTTP Request4"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request1": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "RSS Feed Trigger": {
+      "main": [
+        [
+          {
+            "node": "Code",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code1": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request4": {
+      "main": [
+        [
+          {
+            "node": "Code1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "ea1527e5-9f39-4e75-a744-9d9beede6104",
+  "meta": {
+    "instanceId": "c071c47e350cbb75cb17958b37f3c9a18111ade08d094df697e03be10426f9c2"
+  },
+  "id": "OyKcNGWjVmd7QS4a",
+  "tags": []
+}
