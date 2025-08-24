@@ -47,7 +47,7 @@
         -352,
         -240
       ],
-      "id": "d69727e5-03b8-4373-8943-cb8cb43a2c19",
+      "id": "xyz",
       "name": "HTTP Request1"
     },
     {
@@ -67,7 +67,7 @@
         -112,
         32
       ],
-      "id": "eb0f6265-7b48-4620-8d2d-ca5f138b3837",
+      "id": "xyz",
       "name": "RSS Feed Trigger"
     },
     {
@@ -80,19 +80,19 @@
         0,
         -256
       ],
-      "id": "087d3122-e390-4c69-a5cd-2b7c39474b1f",
+      "id": "0xyz",
       "name": "Code1"
     },
     {
       "parameters": {
         "method": "POST",
-        "url": "https://discord.com/api/v10/channels/1298184073721679929/messages",
+        "url": "xyz",
         "sendHeaders": true,
         "headerParameters": {
           "parameters": [
             {
               "name": "Authorization",
-              "value": "Bot MTQwNzQzODYyODA5NDc0MjUyOA.GuiJOO.d_MGvZsnNToPLUHMuNkNqXMpDnuJMnw0Rl9Hyc"
+              "value": "Bot token"
             }
           ]
         },
@@ -107,7 +107,7 @@
         160,
         -144
       ],
-      "id": "8bc08c96-e069-4659-8edb-08be1e6b0f8e",
+      "id": "xyz",
       "name": "HTTP Request2"
     },
     {
@@ -120,19 +120,19 @@
         112,
         160
       ],
-      "id": "2fa70c1b-caab-4798-8560-078efdbdf226",
+      "id": "2xyz",
       "name": "Code"
     },
     {
       "parameters": {
         "method": "POST",
-        "url": "https://discord.com/api/v9/channels/1298184073721679929/messages",
+        "url": "xyz",
         "sendHeaders": true,
         "headerParameters": {
           "parameters": [
             {
               "name": "Authorization",
-              "value": "Bot MTQwNzQzODYyODA5NDc0MjUyOA.GuiJOO.d_MGvZsnNToPLUHMuNkNqXMpDnuJMnw0Rl9Hyc"
+              "value": "Bot token"
             },
             {
               "name": "Content-Type",
@@ -163,7 +163,7 @@
         352,
         -16
       ],
-      "id": "e61171c6-b32f-45d1-b9d4-92fdd744c780",
+      "id": "xyz,
       "name": "HTTP Request3"
     },
     {
@@ -181,7 +181,7 @@
         -176,
         -160
       ],
-      "id": "4d41ddd6-5ac5-4f4d-8f61-96a406a452fb",
+      "id": "xyz",
       "name": "HTTP Request4"
     }
   ],
@@ -271,8 +271,8 @@
   },
   "versionId": "ea1527e5-9f39-4e75-a744-9d9beede6104",
   "meta": {
-    "instanceId": "c071c47e350cbb75cb17958b37f3c9a18111ade08d094df697e03be10426f9c2"
+    "instanceId": "xyz"
   },
-  "id": "OyKcNGWjVmd7QS4a",
+  "id": "ccv",
   "tags": []
 }
